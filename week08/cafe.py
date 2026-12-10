@@ -1,4 +1,4 @@
-CATEGORIES = ("coffee", "tea", "food")
+﻿CATEGORIES = ("coffee", "tea", "food")
 
 
 class MenuItem:
