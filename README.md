@@ -60,3 +60,14 @@ After all clues are given, players vote on who they think the Imposter is!
    ```bash
    python imposter_game.py
   
+
+## Week 08 - Campus Cafe Order Desk
+
+- **AI Tool Used:** Gemini
+- **Prompt Used:** "Explain the Campus Cafe Order Desk assignment step by step and help me debug my Python classes, file storage functions, and main menu loop."
+- **What did you change?** I wrote the `MenuItem` and `Order` classes in `cafe.py`, fixed syntax and indentation typos during testing, and updated `load_orders()` in `storage.py` so duplicate item codes in the same order are summed accurately.
+- **Tests:**
+  1. **Discount boundary (300 TRY):** Ordered 15 x Turkish Tea (`T02`, 20.00 TRY each) for a subtotal of `300.00 TRY` -> 10% discount (`30.00 TRY`) applied, final total `270.00 TRY`. Ordering `290.00 TRY` (3 x Toast + 1 x Turkish Tea) gave `0.00 TRY` discount.
+  2. **Invalid input & stock check:** Entered `abc` for quantity -> printed `Enter a whole number.`; entered quantity `0` -> printed `Quantity must be at least 1.`; requested more Cheesecake (`F01`) than available stock -> printed `Not enough stock. Available: 6` without crashing.
+  3. **Persistence across runs & invalid menu line:** Added an invalid line `Z99|Juice|drink|10|5` to `data/menu.txt` -> printed `Skipped line 7: Z99|Juice|drink|10|5` and loaded the valid 6 items. Restarted the program and verified `history` and `report` preserved previous orders and updated stock.
+- **Why three files?** `cafe.py` defines the core data models and business rules (`MenuItem` and `Order`), `storage.py` handles reading and writing all text files in `data/`, and `main.py` manages user interaction and command flow. Separating responsibilities into three modules makes the code easier to read, test, and maintain compared to putting everything in one long file.
